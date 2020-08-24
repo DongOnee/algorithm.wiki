@@ -30,6 +30,30 @@ for (int i=1; i<=n; i++)
 
 prevIdx 를 이용해서 수열을 구할 수 있습니다.
 
+```c++
+int ansCnt = 0, ansIdx = -1;
+for (int i=0; i<n; i++) {
+    if (ansCnt < cnt[i]) {
+        ansIdx = i;
+        ansCnt = cnt[i];
+    }
+}
+
+cout << ansCnt << '\n';
+
+vector<int> answerVector;
+while (ansIdx != prevIdx[ansIdx]) {
+    answerVector.push_back(arr[ansIdx]);
+    ansIdx = prevIdx[ansIdx];
+}
+
+cout << arr[ansIdx] << ' ';
+while (false == answerVector.empty()) {
+    cout << answerVector.back() << ' ';
+    answerVector.pop_back();
+}
+```
+
 ## 이분 탐색
 수열의 길이를 구할때 이용할 수 있는 방법입니다.
 
